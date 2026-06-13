@@ -1,0 +1,15 @@
+.gradle/
+**/.gradle/
+.gradle-user-home/
+**/build/
+**/bin/
+**/run/
+**/out/
+
+.idea/
+**/.idea/
+.eclipse/
+**/.eclipse/
+*.iml
+
+.source/

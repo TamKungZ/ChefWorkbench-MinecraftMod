@@ -1,0 +1,6 @@
+{
+  "parent": "cheftworkbench:block/stove",
+  "textures": {
+    "front": "cheftworkbench:block/stove_front_fire"
+  }
+}
