@@ -34,7 +34,9 @@ Chef's Workbench currently has projects for:
 |---|---|
 | 1.20.1 | Forge and Fabric |
 | 1.21.1 | Forge, Fabric, and NeoForge |
+| 1.21.11 | Fabric and NeoForge |
 | 26.1.2 | Fabric and NeoForge |
+| 26.2 | Fabric and NeoForge |
 
 Recipe JSON is the same across loaders for the same Minecraft version. The
 important differences are between Minecraft versions.
@@ -47,7 +49,9 @@ Use this table before copying any example:
 |---|---|---|---|---|
 | 1.20.1 | `data/<namespace>/recipes/` | `{ "item": "minecraft:beef" }` | `{ "tag": "minecraft:logs_that_burn" }` | `"item"` |
 | 1.21.1 | `data/<namespace>/recipe/` | `{ "item": "minecraft:beef" }` | `{ "tag": "minecraft:logs_that_burn" }` | `"id"` |
+| 1.21.11 | `data/<namespace>/recipe/` | `{ "item": "minecraft:beef" }` | `{ "tag": "minecraft:logs_that_burn" }` | `"id"` |
 | 26.1.2 | `data/<namespace>/recipe/` | `"minecraft:beef"` | `"#minecraft:logs_that_burn"` | `"id"` |
+| 26.2 | `data/<namespace>/recipe/` | `"minecraft:beef"` | `"#minecraft:logs_that_burn"` | `"id"` |
 
 The custom recipe type remains the same in every version:
 
@@ -58,10 +62,10 @@ chefworkbench:<recipe_type>
 The most common compatibility mistakes are:
 
 - using `recipes` instead of `recipe`, or the reverse;
-- using `"item"` in a 1.21.1 or 26.1.2 result;
+- using `"item"` in a 1.21.1, 1.21.11, 26.1.2, or 26.2 result;
 - using `"id"` in a 1.20.1 result;
-- using object ingredients in 26.1.2;
-- forgetting `#` before a tag ingredient in 26.1.2.
+- using object ingredients in 26.1.2 or 26.2;
+- forgetting `#` before a tag ingredient in 26.1.2 or 26.2.
 
 ## Available Recipe Types
 
@@ -69,7 +73,7 @@ The most common compatibility mistakes are:
 |---|---|---:|---:|---|
 | `chefworkbench:stove_cooking` | Stove | 1 input and 1 fuel | 1 result and 1 byproduct | Stove fuel slot |
 | `chefworkbench:pan_frying` | Pan | 4 input slots | 4 output slots | Stove directly below |
-| `chefworkbench:oven_baking` | Oven | 8 independent baking slots | Result replaces each input | Oven fuel slot |
+| `chefworkbench:oven_baking` | Oven | 8 independent baking slots, up to 1 stack per slot | Result replaces each input item | Oven fuel slot |
 | `chefworkbench:bamboo_steaming` | Bamboo Steamer | 4 independent steaming slots | Result replaces each input | Stove directly below |
 | `chefworkbench:boiling` | Pot | 6 input slots | 1 output slot | Stove directly below |
 
@@ -89,7 +93,7 @@ MyChefRecipes/
             `-- vegetable_soup.json
 ```
 
-Example for Minecraft 1.21.1 and 26.1.2:
+Example for Minecraft 1.21.1, 1.21.11, 26.1.2, and 26.2:
 
 ```text
 MyChefRecipes/
@@ -148,8 +152,8 @@ Minecraft 1.21.1 example:
 }
 ```
 
-The current Chef's Workbench 26.1.2 projects also bundle resources with
-`pack_format` 34:
+The current Chef's Workbench 26.1.2 and 26.2 projects also bundle resources
+with `pack_format` 34:
 
 ```json
 {
@@ -251,7 +255,7 @@ Any item in an item tag:
 
 Recipe ingredients use **item tags**, not block tags.
 
-### Ingredients in 26.1.2
+### Ingredients in 26.1.2 and 26.2
 
 An exact item:
 
@@ -278,7 +282,7 @@ For 1.20.1, create:
 data/mychefpack/tags/items/raw_meat.json
 ```
 
-For 1.21.1 and 26.1.2, create:
+For 1.21.1, 1.21.11, 26.1.2, and 26.2, create:
 
 ```text
 data/mychefpack/tags/item/raw_meat.json
@@ -297,7 +301,7 @@ Tag contents:
 }
 ```
 
-Reference it in 1.20.1 or 1.21.1:
+Reference it in 1.20.1, 1.21.1, or 1.21.11:
 
 ```json
 {
@@ -305,7 +309,7 @@ Reference it in 1.20.1 or 1.21.1:
 }
 ```
 
-Reference it in 26.1.2:
+Reference it in 26.1.2 or 26.2:
 
 ```json
 "#mychefpack:raw_meat"
@@ -325,7 +329,7 @@ Minecraft 1.20.1:
 }
 ```
 
-Minecraft 1.21.1 and 26.1.2:
+Minecraft 1.21.1, 1.21.11, 26.1.2, and 26.2:
 
 ```json
 {
@@ -340,7 +344,9 @@ For reliable cross-version behavior:
 
 - use a positive count;
 - do not exceed the result item's maximum stack size;
-- use a count of exactly `1` for Oven and Bamboo Steamer recipes.
+- use a result count of exactly `1` for Oven and Bamboo Steamer recipes. The
+  Oven may still process an input stack; it creates one result item for each
+  input item in that stack.
 
 ### Cooking Time
 
@@ -422,7 +428,7 @@ data/mychefpack/recipes/fried_beef.json
 }
 ```
 
-### Minecraft 1.21.1
+### Minecraft 1.21.1 and 1.21.11
 
 File:
 
@@ -449,7 +455,7 @@ data/mychefpack/recipe/fried_beef.json
 }
 ```
 
-### Minecraft 26.1.2
+### Minecraft 26.1.2 and 26.2
 
 File:
 
@@ -510,14 +516,14 @@ After:
 }
 ```
 
-### 1.21.1 to 26.1.2
+### 1.21.1 or 1.21.11 to 26.1.2 or 26.2
 
 1. Keep the file in `recipe/`.
 2. Keep result stack keys as `"id"`.
 3. Convert exact item ingredients to strings.
 4. Convert tag ingredients to strings beginning with `#`.
 5. Move custom item tags from `tags/item/` only if required by the exact source
-   pack layout; 1.21.1 and 26.1.2 targets in this project both use
+   pack layout; 1.21.1, 1.21.11, 26.1.2, and 26.2 targets in this project use
    `tags/item/`.
 6. Check whether item or tag IDs changed in the newer Minecraft version.
 7. Update `pack.mcmeta` for the target game version.
@@ -584,7 +590,7 @@ not supported and may behave incorrectly.
 Always write `byproduct_chance` explicitly when a byproduct exists.
 
 - In 1.20.1, an omitted chance defaults to `1.0` when `byproduct` exists.
-- In 1.21.1 and 26.1.2, an omitted chance defaults to `0.0`.
+- In 1.21.1, 1.21.11, 26.1.2, and 26.2, an omitted chance defaults to `0.0`.
 
 Writing the field explicitly prevents the same datapack design from changing
 behavior between versions.
@@ -657,7 +663,7 @@ Minecraft 1.21.1:
 }
 ```
 
-Minecraft 26.1.2:
+Minecraft 26.1.2 and 26.2:
 
 ```json
 {
@@ -722,7 +728,7 @@ Minecraft 1.21.1:
 }
 ```
 
-Minecraft 26.1.2:
+Minecraft 26.1.2 and 26.2:
 
 ```json
 {
@@ -783,7 +789,7 @@ Minecraft 1.21.1:
 }
 ```
 
-Minecraft 26.1.2:
+Minecraft 26.1.2 and 26.2:
 
 ```json
 {
@@ -971,7 +977,7 @@ Minecraft 1.21.1:
 }
 ```
 
-Minecraft 26.1.2:
+Minecraft 26.1.2 and 26.2:
 
 ```json
 {
@@ -1070,7 +1076,7 @@ Minecraft 1.21.1:
 }
 ```
 
-Minecraft 26.1.2:
+Minecraft 26.1.2 and 26.2:
 
 ```json
 {
@@ -1138,8 +1144,8 @@ chefworkbench:oven_baking
 ```
 
 The Oven has eight independent baking slots and its own fuel slot. Each baking
-slot accepts one item at a time. The result replaces the ingredient in the same
-slot.
+slot accepts up to one stack of the same item. The result replaces the
+ingredient in the same slot when baking finishes.
 
 ### Fields
 
@@ -1147,9 +1153,9 @@ slot.
 |---|---|---|---|---|
 | `type` | string | Yes | `chefworkbench:oven_baking` | Selects the Oven serializer |
 | `ingredient` | ingredient | Yes | Non-empty | Item accepted by a baking slot |
-| `result` | item stack | Yes | Count exactly `1` | Item replacing the ingredient |
-| `cookingtime` | integer | No | `200` | Baking time in ticks |
-| `experience` | number | No | `0.0` | Stored XP per completed slot |
+| `result` | item stack | Yes | Count exactly `1` | Item produced for each baked input item |
+| `cookingtime` | integer | No | `200` | Base baking time for one item, in ticks |
+| `experience` | number | No | `0.0` | Stored XP per completed input item |
 
 Minecraft 1.20.1:
 
@@ -1183,7 +1189,7 @@ Minecraft 1.21.1:
 }
 ```
 
-Minecraft 26.1.2:
+Minecraft 26.1.2 and 26.2:
 
 ```json
 {
@@ -1201,11 +1207,32 @@ Oven behavior:
 
 - all eight baking slots may run concurrently;
 - all active slots share the Oven's current fuel burn;
-- each slot holds only one input item;
-- each completed result replaces its input in the same slot;
+- each slot holds up to one stack of a matching input item;
+- items in one slot bake as one batch and finish together;
+- each completed batch replaces the input stack with the same number of result
+  items;
 - removing or changing an input resets progress for that slot;
 - running out of fuel pauses progress until more fuel is added;
-- each completed slot stores the configured XP independently.
+- each completed batch stores XP for every completed input item.
+
+### Oven Batch Time
+
+For one item, the Oven uses the recipe's `cookingtime` exactly.
+
+For a stack, every extra item adds `110%` of the recipe's base time:
+
+```text
+total_ticks = ceil(cookingtime * (1 + (stack_size - 1) * 1.1))
+```
+
+Examples for a recipe with `cookingtime: 200`:
+
+| Stack size | Total time | Time at 20 TPS |
+|---:|---:|---:|
+| 1 | 200 ticks | 10.0 seconds |
+| 2 | 420 ticks | 21.0 seconds |
+| 8 | 1740 ticks | 87.0 seconds |
+| 64 | 14060 ticks | 703.0 seconds |
 
 ### Oven Vanilla Fallback
 
@@ -1217,6 +1244,11 @@ When no custom `oven_baking` recipe matches:
 4. It forces the result to one item.
 
 Custom Oven recipes may process non-food items.
+
+Chef's Workbench 1.1.0 also includes explicit built-in `oven_baking` recipes
+for common vanilla smelting foods so recipe viewers can show them directly.
+The vanilla fallback still exists for compatible smelting recipes that are not
+listed as custom Oven recipes.
 
 ### Avoid Automatic Recipe Cycles
 
@@ -1286,7 +1318,7 @@ Minecraft 1.21.1:
 }
 ```
 
-Minecraft 26.1.2:
+Minecraft 26.1.2 and 26.2:
 
 ```json
 {
@@ -1396,7 +1428,7 @@ Minecraft 1.21.1:
 }
 ```
 
-Minecraft 26.1.2:
+Minecraft 26.1.2 and 26.2:
 
 ```json
 {
@@ -1486,7 +1518,7 @@ Minecraft 1.20.1:
 data/chefworkbench/recipes/fried_beef.json
 ```
 
-Minecraft 1.21.1 and 26.1.2:
+Minecraft 1.21.1, 1.21.11, 26.1.2, and 26.2:
 
 ```text
 data/chefworkbench/recipe/fried_beef.json
@@ -1523,6 +1555,7 @@ Current project integrations:
 | Fabric/NeoForge 1.21.1 | JEI, EMI, and REI |
 | Forge 1.21.1 | JEI |
 | Fabric/NeoForge 26.1.2 | JEI for single-player worlds |
+| Fabric/NeoForge 26.2 | JEI for single-player worlds |
 
 Viewer mods are optional. Chef's Workbench and datapack recipes still work
 without a viewer.
@@ -1546,12 +1579,12 @@ Check:
 Check:
 
 - the recipe directory is `recipes` for 1.20.1;
-- the recipe directory is `recipe` for 1.21.1 and 26.1.2;
+- the recipe directory is `recipe` for 1.21.1, 1.21.11, 26.1.2, and 26.2;
 - the recipe file ends with `.json`;
 - `type` uses the `chefworkbench` namespace;
 - every referenced item and tag exists;
 - result stacks use `item` on 1.20.1 and `id` on newer versions;
-- 26.1.2 ingredients use strings and tag strings begin with `#`.
+- 26.1.2 and 26.2 ingredients use strings and tag strings begin with `#`.
 
 ### `Unknown recipe serializer`
 
@@ -1583,10 +1616,10 @@ Check:
 
 - the tag is an item tag;
 - the tag file is in `tags/items` on 1.20.1;
-- the tag file is in `tags/item` on 1.21.1 and 26.1.2;
+- the tag file is in `tags/item` on 1.21.1, 1.21.11, 26.1.2, and 26.2;
 - the tag contains the expected item;
 - the namespace is correct;
-- 26.1.2 references the tag with a `#` prefix.
+- 26.1.2 and 26.2 reference the tag with a `#` prefix.
 
 ### The Stove recipe exists but the Stove does not ignite
 
@@ -1622,10 +1655,17 @@ Check output space:
 - a combined Pan job needs enough total room for all results;
 - the Pot needs room in its single output slot.
 
-### Oven or Bamboo Steamer accepts only one item per slot
+### Bamboo Steamer accepts only one item per slot
 
-This is intentional. Each slot processes one item and replaces it with one
-result. Use several slots for concurrent processing.
+This is intentional. Each Bamboo Steamer slot processes one item and replaces
+it with one result. Use several slots for concurrent processing.
+
+### Oven stack takes a very long time
+
+This is intentional for batch baking. One item uses the recipe's base
+`cookingtime`; each extra item in the same stack adds another `110%` of that
+base time. Split the stack across multiple Oven slots to process batches in
+parallel.
 
 ### A recipe works in one Minecraft version but not another
 
